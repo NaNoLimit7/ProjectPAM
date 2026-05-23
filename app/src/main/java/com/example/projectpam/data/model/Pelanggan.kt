@@ -9,7 +9,6 @@ data class Pelanggan (
     val name : String,
     val phone : String,
     val address : String,
-    val id : String,
     @SerialName("created_at") val createdAt : String? = null,
     @SerialName("updated_at") val updatedAt : String? = null
 )
