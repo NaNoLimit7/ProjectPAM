@@ -13,9 +13,9 @@ import androidx.navigation.compose.*
 import com.example.projectpam.ui.DashboardScreen
 import com.example.projectpam.ui.LoginScreen
 import com.example.projectpam.ui.RegisterScreen
-import com.example.projectpam.viewmodel.AuthCheckState
-import com.example.projectpam.viewmodel.AuthUiState
-import com.example.projectpam.viewmodel.AuthViewModel
+import com.example.projectpam.viewmodel.auth.AuthCheckState
+import com.example.projectpam.viewmodel.auth.AuthUiState
+import com.example.projectpam.viewmodel.auth.AuthViewModel
 
 @Composable
 fun AppNavigation(

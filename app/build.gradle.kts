@@ -67,6 +67,9 @@ dependencies {
     // Instant Datetime
     implementation(libs.kotlinx.datetime)
 
+    // Supabase Storage
+    implementation(libs.storage.kt)
+
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)

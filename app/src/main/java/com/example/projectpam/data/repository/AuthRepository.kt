@@ -3,10 +3,8 @@ package com.example.projectpam.data.repository
 import com.example.projectpam.data.SupabaseClientProvider
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.auth.providers.builtin.Email
-
 import io.github.jan.supabase.auth.status.SessionStatus
 import kotlinx.coroutines.flow.Flow
-
 
 class AuthRepository {
 

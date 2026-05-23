@@ -1,10 +1,10 @@
-package com.example.projectpam.viewmodel
+package com.example.projectpam.viewmodel.auth
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.projectpam.data.repository.AuthRepository
-import kotlinx.coroutines.flow.MutableStateFlow
 import io.github.jan.supabase.auth.status.SessionStatus
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 

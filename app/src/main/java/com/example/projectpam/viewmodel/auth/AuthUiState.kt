@@ -1,4 +1,4 @@
-package com.example.projectpam.viewmodel
+package com.example.projectpam.viewmodel.auth
 
 sealed class AuthUiState {
     /*
