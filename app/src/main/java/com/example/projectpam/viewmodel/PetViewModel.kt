@@ -46,7 +46,7 @@ class PetViewModel : ViewModel() {
         viewModelScope.launch {
             _uiState.value = PetUiState.Loading
             try {
-                val imageUrl = repository.uploadGambar(imageBytes)
+                val imageUrl = repository.uploadImage(imageBytes)
 
                 val petBaru = Pet(
                     name = name,
@@ -74,6 +74,41 @@ class PetViewModel : ViewModel() {
         }
     }
 
+    fun updatePetWithImage(
+        petId: String,
+        name: String,
+        description: String,
+        cost: Double,
+        idPelanggan: String,
+        imageBytes: ByteArray,
+        oldImageUrl: String
+    ) {
+        viewModelScope.launch {
+            _uiState.value = PetUiState.Loading
+            try {
+                if (oldImageUrl.isNotEmpty()) {
+                    val oldFileName = oldImageUrl.substringAfterLast("/")
+                    repository.deleteImage(oldFileName)
+                }
+
+                val newImageUrl = repository.uploadImage(imageBytes)
+
+                val updatedPet = Pet(
+                    idPet = petId,
+                    name = name,
+                    description = description,
+                    imageUrl = newImageUrl,
+                    cost = cost,
+                    idPelanggan = idPelanggan
+                )
+                repository.updatePet(updatedPet)
+                fetchPet()
+            } catch (e: Exception) {
+                _uiState.value = PetUiState.Error(e.message ?: "Gagal memperbarui data pet beserta gambar")
+            }
+        }
+    }
+
     fun deletePet(id: String) {
         viewModelScope.launch {
             try {
@@ -81,6 +116,20 @@ class PetViewModel : ViewModel() {
                 fetchPet()
             } catch (e: Exception) {
                 _uiState.value = PetUiState.Error(e.message ?: "Gagal menghapus data pet")
+            }
+        }
+    }
+
+    fun deletePetComplete(pet: Pet) {
+        viewModelScope.launch {
+            try {
+                val fileName = pet.imageUrl.substringAfterLast("/")
+                repository.deleteImage(fileName)
+
+                repository.deletePet(pet.idPet!!)
+                fetchPet()
+            } catch (e: Exception) {
+                _uiState.value = PetUiState.Error(e.message ?: "Gagal menghapus data hewan")
             }
         }
     }

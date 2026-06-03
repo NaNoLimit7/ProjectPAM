@@ -70,6 +70,12 @@ dependencies {
     // Supabase Storage
     implementation(libs.storage.kt)
 
+    // Coil
+    implementation("io.coil-kt:coil-compose:2.5.0")
+
+    // Material Icons
+    implementation("androidx.compose.material:material-icons-extended")
+
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)

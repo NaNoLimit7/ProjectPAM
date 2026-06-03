@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import com.example.projectpam.navigation.AppNavigation
 import com.example.projectpam.ui.theme.ProjectPAMTheme
+import com.example.projectpam.viewmodel.auth.AuthViewModel
 
 class MainActivity : ComponentActivity() {
 
@@ -13,10 +14,6 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             ProjectPAMTheme {
-                /*
-                 * AppNavigation menjadi root utama aplikasi.
-                 * Dari sini, aplikasi bisa pindah ke Login, Register, dan Dashboard.
-                 */
                 AppNavigation()
             }
         }

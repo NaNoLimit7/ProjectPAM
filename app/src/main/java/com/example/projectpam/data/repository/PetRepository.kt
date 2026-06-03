@@ -36,12 +36,22 @@ class PetRepository {
         }
     }
 
-    suspend fun uploadGambar(imageBytes: ByteArray, extension: String = "jpg"): String {
+    suspend fun uploadImage(imageBytes: ByteArray, extension: String = "jpg"): String {
         val fileName = "${UUID.randomUUID()}.$extension"
         val bucket = supabase.storage.from("pet_images")
 
         bucket.upload(fileName, imageBytes)
 
         return bucket.publicUrl(fileName)
+    }
+
+    suspend fun deleteImage(imageUrl: String) {
+        try {
+            val fileName = imageUrl.substringAfterLast("/")
+
+            supabase.storage.from("pet_images").delete(fileName)
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
     }
 }

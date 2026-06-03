@@ -18,11 +18,6 @@ fun LoginScreen(
     onLoginClick: () -> Unit,
     onNavigateToRegister: () -> Unit
 ) {
-    /*
-     * LoginScreen tidak menyimpan state email/password sendiri.
-     * State dikirim dari luar, yaitu dari ViewModel.
-     * Inilah konsep state hoisting.
-     */
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -84,9 +79,6 @@ fun LoginScreen(
             Text("Belum punya akun? Register")
         }
 
-        /*
-         * Jika state Error, tampilkan pesan error.
-         */
         if (uiState is AuthUiState.Error) {
             Spacer(modifier = Modifier.height(12.dp))
 
